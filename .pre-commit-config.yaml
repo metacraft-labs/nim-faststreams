@@ -1,20 +1,20 @@
 # THE MCL STANDARD HOOK SET (`mcl-standard-hooks`), portable committed form --
 # PARTIAL ADOPTION, AND THE SHORTFALL IS STATED RATHER THAN HIDDEN.
 #
-# metacraft-dev-guidelines/policies/repo-requirements.md §4 requires the whole
-# set, so this file is a RECORDED SHORTFALL, not a claim of compliance. What it
-# does carry is the part that had zero adoption cost and the part the campaign
-# proved fires: the two committed-binary refusals. What it does not carry is the
-# formatting tier, for the measured reason below.
+# The standard set (devops-modules' `git-hooks/mcl-standard-hooks.yaml`) is
+# meant to be adopted whole, so this file is a RECORDED SHORTFALL, not a claim
+# of compliance. What it does carry is the part that had zero adoption cost and
+# the part known to fire: the two committed-binary refusals. What it does not
+# carry is the formatting tier, for the measured reason below.
 #
-# §4.1 says which adoption form is ours: a repo that consumes the devops-modules
-# flake imports `nixos-modules.modules.flake.git-hooks`; anything else -- and
-# every Windows developer -- copies the block from devops-modules'
-# `git-hooks/mcl-standard-hooks.yaml` into a committed
-# `.pre-commit-config.yaml` and pins `rev:` to a devops-modules sha. This repo
-# has no `flake.nix`, and §4.1 is explicit that this is not itself a defect:
-# "a repo that is deliberately flake-free for Windows support is not defective;
-# its fix is a committed config, not a new flake." Having NO hooks was the defect.
+# A repo that consumes the devops-modules flake installs the set by importing
+# `nixos-modules.modules.flake.git-hooks`; anything else -- and every Windows
+# developer -- copies the block from devops-modules'
+# `git-hooks/mcl-standard-hooks.yaml` into a committed `.pre-commit-config.yaml`
+# and pins `rev:` to a devops-modules sha. This repo has no `flake.nix`, and
+# that is not itself a defect: a repo kept flake-free (for example, for Windows
+# support) gets a committed config, not a new flake. Having NO hooks was the
+# defect.
 #
 # Install:  prek install --install-hooks     (or: pre-commit install)
 # Run:      prek run --all-files
@@ -42,7 +42,8 @@
 # `faststreams/*.nim` library sources. This repository is a fork of
 # status-im/nim-faststreams; gratuitous reformatting widens the diff against
 # upstream for every future rebase, which is a cost paid forever for a cosmetic
-# gain. It wants a deliberate decision, not a hook-adoption side effect.#
+# gain. It wants a deliberate decision, not a hook-adoption side effect.
+#
 # TO FINISH THE ADOPTION: add the `- repo: local` block from
 # `git-hooks/mcl-standard-hooks.yaml` verbatim, plus `end-of-file-fixer` under
 # the pre-commit-hooks entry, deal with the cost above, and delete this section.
