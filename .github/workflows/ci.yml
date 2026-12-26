@@ -9,7 +9,7 @@ on:
 
 jobs:
   build:
-    uses: status-im/nimbus-common-workflow/.github/workflows/common.yml@main
+    uses: status-im/nimbus-common-workflow/.github/workflows/common.yml@947fd1141dde37fcb607f50f704792b0c8b67f20 # main
     with:
       test-command: |
         env NIMLANG=c nimble test
