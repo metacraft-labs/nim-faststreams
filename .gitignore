@@ -16,3 +16,5 @@ build/
 tests/test_*
 !tests/test_*.nim
 !tests/test_*.nim.cfg
+# Reprobuild per-checkout state.
+.repro/
